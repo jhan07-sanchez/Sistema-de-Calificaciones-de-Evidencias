@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Calificaciones de Evidencias</title>
+    <link rel="stylesheet" href="styles.css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>📚 Sistema de Calificaciones de Evidencias</h1>
+            <form id="formCalificacion">
+                <div class="form-group">
+                    <label for="nombre">Tu nombre:</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidencia">Selecciona la evidencia:</label>
+                    <select id="evidencia" required>
+                        <option value="">-- Selecciona una evidencia --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nuevaEvidencia">¿Quieres agregar una nueva evidencia?</label>
+                    <div class="add-evidencia-container">
+                        <input type="text" id="nuevaEvidencia" placeholder="Escribe el nombre de la nueva evidencia...">
+                        <button type="button" class="btn-add-evidencia" id="btnAddEvidencia">➕ Agregar</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Calificación obtenida:</label>
+                    <div class="calificacion-buttons">
+                        <button type="button" class="btn-calificacion" data-calificacion="A">
+                            A - Aprobado
+                        </button>
+                        <button type="button" class="btn-calificacion" data-calificacion="D">
+                            D - Reprobado
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Registrar Calificación</button>
+            </form>
+
+            <div class="info-box">
+                <strong>Información:</strong> Las calificaciones son compartidas y visibles para todos tus compañeros. Los datos se guardan automáticamente.
+            </div>
+
+            <div class="evidencias-personalizadas-section">
+                <h3>📋 Mis Evidencias Personalizadas</h3>
+                <div id="listaEvidenciasPersonalizadas" class="lista-evidencia-personalizada">
+                    <div class="empty-state">Aún no has agregado evidencias personalizadas</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="resultados">
+            <div class="resultado-card">
+                <div class="resultado-header aprobados">
+                    <h2>Aprobados</h2>
+                    <span class="contador" id="contadorAprobados">0</span>
+                </div>
+                <div class="lista-resultados" id="listaAprobados">
+                    <div class="empty-state">Aún no hay registros de aprobados</div>
+                </div>
+            </div>
+
+            <div class="resultado-card">
+                <div class="resultado-header reprobados">
+                    <h2>Reprobados</h2>
+                    <span class="contador" id="contadorReprobados">0</span>
+                </div>
+                <div class="lista-resultados" id="listaReprobados">
+                    <div class="empty-state">Aún no hay registros de reprobados</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js/script.js"></script>
+</body>
+</html>
